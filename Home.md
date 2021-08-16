@@ -22,7 +22,7 @@ We have installed a Raspberry Pi running Node Red, and this interrogates the PLC
 On the readinghydro.org server we are running a program called hydro-collector, which subscribes to the MQTT feed and stores the data it receives from the Pi into our PostgreSQL database.  
 
 ## LoRaWAN sensors
-![Diagram showing how data from the LoRaWAN sensors is stored](https://drive.google.com/file/d/113E2-XFuDXDbyGHY5kd9gc_-mRbKetGp/view?usp=sharing)
+![Diagram showing how data from the LoRaWAN sensors is stored](http://thingitude.com/wp-content/uploads/2021/08/LoRaWAN-sensors.png)
 The environment sensor, smoke detector and door sensor are all LoRaWAN devices, and they use the Smart Berkshire LoRaWAN network - which is provided by Reading Borough Council and is free to use.  It is a private instance of The Things Network.  
 The sensors transmit data from time to time.  The door sensor sends messages whenever the front door is opened or closed.  The smoke detector sends a message when smoke is detected. The environment sensor sends messages every 10 minutes.  
 Messages are received by any LoRaWAN gateways in the area (there is one on the turbine building) and forwarded onto the network server.  The network server validates that the messages have come from a known sensor, decodes the message and publishes it on its MQTT broker.  
