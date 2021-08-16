@@ -16,7 +16,7 @@ We capture data from:
 * A door sensor, which detects when the door has been opened or closed - useful for security.
 
 ## Control panel
-![Diagram showing how data from the PLC is stored](https://drive.google.com/file/d/1wKIv4pBH-ZnK3YYcescHmC-AFt5bXuB2/view?usp=sharing)
+![Diagram showing how data from the PLC is stored](http://thingitude.com/wp-content/uploads/2021/08/ControlPanel.png)
 The control panel has been installed by Spaans and contains a Siemens S7-1500 PLC. This controls both generators, and there is a touch screen control which shows us how the system is performing if we are in the building.  
 We have installed a Raspberry Pi running Node Red, and this interrogates the PLC every 10 minutes, gathering the latest set of data.  It then publishes this data to an MQTT broker.  
 On the readinghydro.org server we are running a program called hydro-collector, which subscribes to the MQTT feed and stores the data it receives from the Pi into our PostgreSQL database.  
