@@ -32,6 +32,6 @@ Messages are received by any LoRaWAN gateways in the area (there is one on the t
 On the readinghydro.org server we are running a program called hydro-collector, which subscribes to the MQTT feed and stores the data it receives from the Pi into our PostgreSQL database.
 
 # Data API
-The data API is documented and kept up to date here: [Reading Hydro Data API](https://docs.google.com/document/d/1JhP_6xbhXBGaoK1YUhigsdUQpd40OWaOxcMZ8gWLBxU/edit?usp=sharing)
+The data API is documented and kept up to date here: [Reading Hydro Data API](https://docs.google.com/document/d/1JhP_6xbhXBGaoK1YUhigsdUQpd40OWaOxcMZ8gWLBxU/edit?usp=sharing)  
 TODO: At some point it would be a good idea to reformat this document and move it into this Wiki
 
