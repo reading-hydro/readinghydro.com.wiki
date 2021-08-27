@@ -23,13 +23,14 @@ Then to check it has worked:
 11. `\d`
 This should display the tables as follows:
 
-Schema  |          Name          |  Type    |    Owner  
---------+------------------------+----------+-------------  
-public_ | data_feeds ____________ | table ____ | hydrodbuser  
-public_ | hydro_data ____________ | table ____ | hydrodbuser  
-public_ | sensor_data ___________ | table ____ | hydrodbuser  
-public_ | sensors ________________ | table ____ | hydrodbuser  
-public_ | sensors_sensor_ref_seq | sequence | hydrodbuser  
+|Schema  |          Name          |  Type   |    Owner     |
+|--------|-------------------------|--------|--------------|
+|public_ | data_feeds              | table  | hydrodbuser  |
+|public_ | hydro_data              | table  | hydrodbuser  |
+|public_ | sensor_data             | table  | hydrodbuser  |
+|public_ | sensors                 | table  | hydrodbuser  |
+|public_ | sensors_sensor_ref_seq  | sequence | hydrodbuser | 
+
 (5 rows)  
 
 If so, then you are done!
