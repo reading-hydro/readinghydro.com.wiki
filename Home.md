@@ -8,9 +8,6 @@ The server is used to host:
 1. The data collector app that subscribes to the data feeds from MQTT and stores the data in the database
 1. The MQTT broker that handles the pub/sub method of getting data out of the turbine building
 
-## Important note
-Currently the **live** data API, PostgreSQL database, data collector and MQTT broker are running on one of Thingitude's servers.  However we are in the process of migrating everything across to the readinghydro.org server, and this should be complete by early Sept.
-
 # Overview of the data feeds
 We capture data from:
 * The control panel in the turbine building, every 10 minutes.  This gives us power generation data, water levels, and a calculated flow rate, as well as information about how the turbine is performing - screw spin speeds, gearbox temperatures, etc.
