@@ -1,0 +1,69 @@
+# Data API definition for Reading Hydro
+
+Data sources currently envisioned are:
+* "plc" for the PLC data via hydro-pi; 
+* "ttn" for the TTN environment data - namely Elsys ERS, Netvox door sensor, and Zenner smoke detector
+
+The design of this API allows for the possible future addition of other data sources.
+
+## Data from the Hydro Control Panel
+
+|Endpoint  - URL starts as: https://readinghydro.org.com:9445 | POST/GET | Purpose | Expects | Returns |
+|--------------------------------|----------|---------|---------|---------|
+|/api/plc/current | GET | Returns the most recent JSON formatted record from the Hydro control panel (PLC) |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+|/api/plc/today | GET | Returns all of today’s records from the Hydro control panel (PLC) as a JSON array |  | Success: StatusOK (200) Failure:  StatusInternalServerError (500) if it hits a problem |
+| /api/plc/since/{startDate} | GET | Returns all records from the Hydro control panel (PLC) since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org.com:8085/api/plc/since/20210701 to see records since 1st July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/plc/between/{startDate}/{endDate} | GET | Returns all records from the Hydro control panel (PLC) between the given dates as a JSON array | startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org.com:8085/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/plc/all | GET | Returns all stored records from the Hydro control panel (PLC) as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+
+
+The data will be returned in JSON format as follows.  Please note that the “received_at” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
+```javscript
+{“received_at”:”2021-08-09T10:41:49.426372Z", downstream":35.398,"forebay_1":35.513, "forebay_2":35.492,"upstream":36.758,
+"gen1_power_kw":0,"gen1_drive_rpm":0,"gen1_screw_rpm":0,"gen1_torque":0,"gen1_inverter_amp":0,"gen1_flow_ls":0,
+"gen1_energy_mwh":0.2,"gen1_total_flow_m3":86592,"gen1_gearbox_temp":18.8,"gen1_operating_hours":12,
+"gen2_power_kw":0,"gen2_drive_rpm":0,"gen2_screw_rpm":0,"gen2_torque":0,"gen2_inverter_amp":0,"gen2_flow_ls":0,
+"gen2_energy_mwh":0.1,"gen2_total_flow_m3":32617,"gen2_gearbox_temp":18.6,"gen2_operating_hours":3,
+"room_temp":22.2,"control_panel_temp":27.8}
+````
+
+Where multiple data points are requested these are returned as a JSON array
+
+```javascript
+[{"received_at":"2021-08-29T13:30:41.038966Z","downstream":35.328,"forebay_1":35.517,"forebay_2":35.498,"upstream":36.787,
+"gen1_power_kw":0,"gen1_drive_rpm":0,"gen1_screw_rpm":0,"gen1_torque":0,"gen1_inverter_amp":0,"gen1_gearbox_temp":17.4,
+"gen1_flow_ls":0,"gen1_energy_mwh":0,"gen1_total_flow_m3":125271,"gen1_operating_hours":18,"gen2_power_kw":0,"gen2_drive_rpm":0,
+"gen2_screw_rpm":0,"gen2_torque":0,"gen2_inverter_amp":0,"gen2_gearbox_temp":17.3,"gen2_flow_ls":0,"gen2_energy_mwh":0,
+"gen2_total_flow_m3":60335,"gen2_operating_hours":7,"room_temp":19.1,"control_panel_temp":27.8},
+{"received_at":"2021-08-29T13:20:41.016267Z","downstream":35.323,"forebay_1":35.518,"forebay_2":35.497,"upstream":36.791,
+"gen1_power_kw":0,"gen1_drive_rpm":0,"gen1_screw_rpm":0,"gen1_torque":0,"gen1_inverter_amp":0,"gen1_gearbox_temp":17.4,
+"gen1_flow_ls":0,"gen1_energy_mwh":0,"gen1_total_flow_m3":125271,"gen1_operating_hours":18,"gen2_power_kw":0,"gen2_drive_rpm":0,
+"gen2_screw_rpm":0,"gen2_torque":0,"gen2_inverter_amp":0,"gen2_gearbox_temp":17.3,"gen2_flow_ls":0,"gen2_energy_mwh":0,
+"gen2_total_flow_m3":60335,"gen2_operating_hours":7,"room_temp":19,"control_panel_temp":27.7},
+
+    <snip>
+
+{"received_at":"2021-08-29T00:00:40.341201Z","downstream":35.321,"forebay_1":35.519,"forebay_2":35.497,"upstream":36.802,
+"gen1_power_kw":0,"gen1_drive_rpm":0,"gen1_screw_rpm":0,"gen1_torque":0,"gen1_inverter_amp":0,"gen1_gearbox_temp":18.5,
+"gen1_flow_ls":0,"gen1_energy_mwh":0,"gen1_total_flow_m3":125271,"gen1_operating_hours":18,"gen2_power_kw":0,"gen2_drive_rpm":0,
+"gen2_screw_rpm":0,"gen2_torque":0,"gen2_inverter_amp":0,"gen2_gearbox_temp":18.4,"gen2_flow_ls":0,"gen2_energy_mwh":0,
+"gen2_total_flow_m3":60335,"gen2_operating_hours":7,"room_temp":17.6,"control_panel_temp":27.9}]
+```
+
+## Data from The Things Network - the environment sensor, door sensor and smoke detector
+
+| Endpoint  - URL starts as: https://readinghydro.org.com:9445 | POST/GET | Purpose | Expects | Returns |
+|-------------------------------------------------------------|----------|---------|---------|---------|
+| /api/ttn/current | GET | Returns the most recent JSON formatted record from the TTN sensors |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/today | GET | Returns all of today’s records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/since/{startDate} | GET | Returns all records from the TTN sensors since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org.com:8085/api/plc/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/between/{startDate}/{endDate} | GET | Returns all records from the TTN sensors between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org.com:8085/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/all | GET | Returns all stored records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+
+
+The data will be returned in JSON format as follows.  Please note that the “received_at” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
+
+```javascript
+{ “received_at”:”2021-08-09T10:41:49.426372Z", device_id:”rdg-hydro-ers001”, “light”: 10, “motion”: 11, “temperature”: 12.3, “humidity”: 13, “vdd”: 14,
+ “doorStatus”: “closed”}  
+```
