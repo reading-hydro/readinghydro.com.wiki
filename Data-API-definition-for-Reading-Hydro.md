@@ -12,8 +12,8 @@ The design of this API allows for the possible future addition of other data sou
 |--------------------------------|----------|---------|---------|---------|
 |/api/plc/current | GET | Returns the most recent JSON formatted record from the Hydro control panel (PLC) |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 |/api/plc/today | GET | Returns all of today’s records from the Hydro control panel (PLC) as a JSON array |  | Success: StatusOK (200) Failure:  StatusInternalServerError (500) if it hits a problem |
-| /api/plc/since/{startDate} | GET | Returns all records from the Hydro control panel (PLC) since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org.com:8085/api/plc/since/20210701 to see records since 1st July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
-| /api/plc/between/{startDate}/{endDate} | GET | Returns all records from the Hydro control panel (PLC) between the given dates as a JSON array | startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org.com:8085/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/plc/since/{startDate} | GET | Returns all records from the Hydro control panel (PLC) since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:90445/api/plc/since/20210701 to see records since 1st July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/plc/between/{startDate}/{endDate} | GET | Returns all records from the Hydro control panel (PLC) between the given dates as a JSON array | startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/plc/all | GET | Returns all stored records from the Hydro control panel (PLC) as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
 
@@ -52,12 +52,12 @@ Where multiple data points are requested these are returned as a JSON array
 
 ## Data from The Things Network - the environment sensor, door sensor and smoke detector
 
-| Endpoint  - URL starts as: https://readinghydro.org.com:9445 | POST/GET | Purpose | Expects | Returns |
+| Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
 |-------------------------------------------------------------|----------|---------|---------|---------|
 | /api/ttn/current | GET | Returns the most recent JSON formatted record from the TTN sensors |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 | /api/ttn/today | GET | Returns all of today’s records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
-| /api/ttn/since/{startDate} | GET | Returns all records from the TTN sensors since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org.com:8085/api/plc/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
-| /api/ttn/between/{startDate}/{endDate} | GET | Returns all records from the TTN sensors between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org.com:8085/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/since/{startDate} | GET | Returns all records from the TTN sensors since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:9445/api/plc/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/between/{startDate}/{endDate} | GET | Returns all records from the TTN sensors between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/ttn/all | GET | Returns all stored records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
 
