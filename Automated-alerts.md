@@ -1,4 +1,12 @@
-# Current position
+# Current position  
+## Alerts system
+![Diagram showing how alerts get collected from the control panel and emailed to alerts@readinghydro.org](http://thingitude.com/wp-content/uploads/2021/09/Control-Panel-Alerts.png)
+
+The PLC sends alert messages to the touchscreen control panel as and when they occur.  We think there is something like 101 different warnings and alerts.  These are logged on the SD card on the touchscreen control panel.  
+There is a node-red flow on the Raspberry Pi that checks the alert message log file on the SD card every minute.  If it discovers new records, it checks against a lookup list to see which messages (if any) warrant an email alert.  See below for the current list.  
+Each new message that warrants an email alert is published on the MQTT broker at readinghydro.org under the topic "hydro-alert"
+The Hydro-collector app on readinghydro.org subscribes to the "hydro-alert" topic.  Any messages that arrive are immediately emailed to alerts@readinghydro.org.  
+## Messages that currently trigger an alert email  
 If the control panel receives any of the following alert/warning messages, they will be automatically emailed to alerts@readinghydro.com  
 `36	River Level Below Q95`   
 `37	Emergency Shutdown Request`  
