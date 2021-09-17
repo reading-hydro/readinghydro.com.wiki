@@ -5,6 +5,10 @@
 1. The PLC sends alert messages to the touchscreen control panel as and when they occur.  We think there is something like 101 different warnings and alerts.  These are logged on the SD card on the touchscreen control panel.  
 1. There is a node-red flow on the Raspberry Pi that checks the alert message log file on the SD card every minute.  If it discovers new records, it checks against a lookup list to see which messages (if any) warrant an email alert.  See below for the current list.  
 1. Each new message that warrants an email alert is published on the MQTT broker at readinghydro.org under the topic "hydro-alert"
+'''javascript
+{"Time_ms":"44456735150.8218","MsgProc":"1","StateAfter":"1","MsgClass":"3","MsgNumber":"260000","TimeString":"17/09/2021 17:38:37","MsgText":"Invalid password or user name. Logon has failed.","sendAlert":true}
+message topic= hydro-alert
+'''
 1. The Hydro-collector app on readinghydro.org subscribes to the "hydro-alert" topic.  Any messages that arrive are immediately emailed to alerts@readinghydro.org.  
 ## Messages that currently trigger an alert email  
 If the control panel receives any of the following alert/warning messages, they will be automatically emailed to alerts@readinghydro.com  
