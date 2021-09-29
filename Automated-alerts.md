@@ -44,7 +44,7 @@ If the control panel receives any of the following alert/warning messages, they 
 `153	Generator 1 Brake Detected While Running`  
 `154	Generator 1 Not Running`  
 `155	Generator 1 Brake Switch Not Detected When Drive Stopped`  
-`~~158	Generator 1 Excesive Flow  Calculated~~`  
+~~`158	Generator 1 Excesive Flow  Calculated`~~  
 `160	Generator 1 Screw Overspeed`  
 `197	Screw 2 Bottom Bearing Red Alarm`  
 `199	Screw 2 Top Bearing Red Alarm`  
