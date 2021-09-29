@@ -59,7 +59,7 @@ If the control panel receives any of the following alert/warning messages, they 
 `233	Generator 2 Brake Detected While Running`  
 `234	Generator 2 Not Running`  
 `235	Generator 2 Brake Switch Not Detected When Drive Stopped`  
-`~~238	Generator 2 Excesive Flow  Calculated~~`  
+~~`238	Generator 2 Excesive Flow  Calculated`~~  
 `240	Generator 2 Screw Overspeed`  
 `260000	Invalid password or user name. Logon has failed.`  
 
