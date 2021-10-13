@@ -8,7 +8,7 @@ The design of this API allows for the possible future addition of other data sou
 
 ## Data from the Hydro Control Panel
 
-|Endpoint  - URL starts as: https://readinghydro.org.com:9445 | POST/GET | Purpose | Expects | Returns |
+|Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
 |--------------------------------|----------|---------|---------|---------|
 |/api/plc/current | GET | Returns the most recent JSON formatted record from the Hydro control panel (PLC) |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 |/api/plc/today | GET | Returns all of today’s records from the Hydro control panel (PLC) as a JSON array |  | Success: StatusOK (200) Failure:  StatusInternalServerError (500) if it hits a problem |
