@@ -65,5 +65,5 @@ The data will be returned in JSON format as follows.  Please note that the “re
 
 ```javascript
 { “received_at”:”2021-08-09T10:41:49.426372Z", device_id:”rdg-hydro-ers001”, “light”: 10, “motion”: 11, “temperature”: 12.3, “humidity”: 13, “vdd”: 14,
- “doorStatus”: “closed”}  
+ “doorStatus”: “closed”, "smokeStatus": "Surrounding area monitoring"}  
 ```
