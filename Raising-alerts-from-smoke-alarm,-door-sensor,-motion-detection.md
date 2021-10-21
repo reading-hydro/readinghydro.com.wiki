@@ -10,7 +10,9 @@ However, sometimes the door and motion sensors will get triggered because the du
 (Participants: Mark Stanley, Lynda Chater, Sophie Paul, Neil Bonner)
 1. Smoke alerts, door sensor alerts and motion alerts will trigger an automated phone call to the duty operator. They will also send an email alert in the normal way.  
 2. We will develop a simple app for your phone which allows the duty operator to turn on/off the alerts for when site visits occur. This will be password protected to make it difficult for anyone not on the team to turn the alarms off remotely.  
-3. In case the duty operator forgets to turn the alarms back on, they will automatically turn themselves on an hour after the door is shut and there has been no motion detected.  
+__Update: Tony suggests smoke alarm should always be ON__
+3. In case the duty operator forgets to turn the alarms back on, they will automatically turn themselves on an hour after the door is shut and there has been no motion detected. 
+__Update: Tony suggests an hour is too long and 20 mins should be fine__ 
 4. Alerts from these 3 sensors can happen day or night and need to be handled with urgency.  Consequently duty operators must keep their phones with them and not silence the ringtone - we want the alert to wake you up at 3am if there's a fire or a break-in.
 
 ## Next steps
