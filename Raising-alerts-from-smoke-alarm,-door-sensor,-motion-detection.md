@@ -9,6 +9,7 @@ However, sometimes the door and motion sensors will get triggered because the du
 ## Proposal from the data team meeting 20th Oct 2021  
 (Participants: Mark Stanley, Lynda Chater, Sophie Paul, Neil Bonner)
 1. Smoke alerts, door sensor alerts and motion alerts will trigger an automated phone call to the duty operator. They will also send an email alert in the normal way.  
+__Update: Austin says to use the call-out number. Perfecto!__  
 2. We will develop a simple app for your phone which allows the duty operator to turn on/off the alerts for when site visits occur. This will be password protected to make it difficult for anyone not on the team to turn the alarms off remotely.  
 __Update: Tony suggests smoke alarm should always be ON__
 3. In case the duty operator forgets to turn the alarms back on, they will automatically turn themselves on an hour after the door is shut and there has been no motion detected. 
