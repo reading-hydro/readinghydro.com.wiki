@@ -28,4 +28,4 @@ Mark proposes the following:
 5. On the same private page there will be a toggle button which will allow the Ops team to set the Alarms to On or OFF.  The button will use the HTTP POST request to Hydro-API to change the alarm settings.  
 
 Stuart / Lynda - are you happy with this?  Would you prefer something different?  
-I think there are several Login/Password plugins for Wordpress.  I think it makes sense to use Wordpress rather than write a separate app 
+I believe there are several Login/Password plugins for Wordpress.  I think it makes sense to use Wordpress rather than write a separate app 
