@@ -1,10 +1,12 @@
 # Data API definition for Reading Hydro
 
-Data sources currently envisioned are:
+Data sources currently are:
 * "plc" for the PLC data via hydro-pi; 
 * "ttn" for the TTN environment data - namely Elsys ERS, Netvox door sensor, and Zenner smoke detector
 
-The design of this API allows for the possible future addition of other data sources.
+The design of this API allows for the possible future addition of other data sources.  
+
+The API also tells us whether the Turbine Hall alarms are currently active, and this can be set by the Ops team. URL for this is /api/th_alarms   
 
 ## Data from the Hydro Control Panel
 
