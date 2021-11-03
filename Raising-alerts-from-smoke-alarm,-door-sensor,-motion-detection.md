@@ -23,7 +23,7 @@ This has been discussed and updated with suggestions from the Ops team.  The Dat
 Mark proposes the following:
 1. We use Twilio to create the Voice calls to the call-out number.  Twilio can also do SMS in case that is desirable in the future.  
 2. Update Hydro-Collector app and the database so we can have some rules about what triggers an alert, and the database will also hold the current alarm-on status (true/false).  Any message (PLC, Hydro-alerts, TTN) should be able to trigger any alert type (Email, SMS, Voice call).  TTN alerts (the Alarms for smoke, door and motion) will only be sent if the alarm-on status is true.  
-3. Update Hydro-API to have two new features: a HTTP GET request to return the alarm-on status (true/false) and an HTTP POST request to set the alarm-on status.  This will set in the database.  
+3. Update Hydro-API to have two new features: a HTTP GET request to return the alarm-on status (true/false) and an HTTP POST request to set the alarm-on status.  This will set in the database. __Update: DONE__  
 4. In Wordpress, create a separate, private page for the Ops team, that requires a login/password to see.  On this page we can display the useful but private data the Ops team wants to see (see separate discussion) - and the status of the smoke/door/motion sensors as well as whether the Alarms are on or off (using the new HTTP GET request to hydro-api).  
 5. On the same private page there will be a toggle button which will allow the Ops team to set the Alarms to On or OFF.  The button will use the HTTP POST request to Hydro-API to change the alarm settings.  
 
