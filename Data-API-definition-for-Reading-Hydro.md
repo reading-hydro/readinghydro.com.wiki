@@ -3,6 +3,7 @@
 Data sources currently are:
 * "plc" for the PLC data via hydro-pi; 
 * "ttn" for the TTN environment data - namely Elsys ERS, Netvox door sensor, and Zenner smoke detector
+* "setlevel" for the agreed "Set Level"  - which is something the lock-keeper can tell us to adjust.
 
 The design of this API allows for the possible future addition of other data sources.  
 
@@ -68,4 +69,18 @@ The data will be returned in JSON format as follows.  Please note that the “re
 ```javascript
 { “received_at”:”2021-08-09T10:41:49.426372Z", device_id:”rdg-hydro-ers001”, “light”: 10, “motion”: 11, “temperature”: 12.3, “humidity”: 13, “vdd”: 14,
  “doorStatus”: “closed”, "smokeStatus": "Surrounding area monitoring"}  
+```
+
+## Data from the Set Level - authorisation from the lock-keeper
+
+| Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
+|-------------------------------------------------------------|----------|---------|---------|---------|
+| /api/setlevel/current | GET | Returns the most recent JSON formatted record for the Set Level |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/setlevel/between/{startDate}/{endDate} | GET | Returns all records for the Set Level between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/setlevel/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/setlevel/change| POST | Adds a new Set Level record into the database |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+
+The data will be returned in JSON format as follows.  Please note that the “timestamp” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
+
+```javascript
+{ “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 2.34}  
 ```
