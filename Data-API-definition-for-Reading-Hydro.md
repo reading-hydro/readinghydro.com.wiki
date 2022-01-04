@@ -96,6 +96,10 @@ The power output displayed on the control panel is measured by the inverters at 
 | Power Generation (kW) | Electrical power being generated in thousands of watts (kilowatts). |
 | Screw Speed (RPM) | The number of revolutions the screw turbine makes per minute. |
 | Drive Speed (RPM) | The number of revolutions the drive makes per minute.  A gearbox converts the screw speed to the much higher drive speed that is needed to run the generator at optimal efficiency. |
+| Inverter Amps | the the current in Amperes at the inverter output. this is the total across the 3 phases. |
+| flow ls | the amount of water passing through the turbines in Liters per second |
+| Energy MWh | Total electrical power generated since commissioning |
+| Total Flow | The total amount of water through the turbine since commissioning (Cubic Meters) 1m^3 = 1,000l |
 | Total Operating (Hours) | The total number of hours that this turbine has been operating since it was commissioned. |
 | Upstream (metres AOD) | The level of the river upstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
 | Downstream (metres AOD) | The level of the river downstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
