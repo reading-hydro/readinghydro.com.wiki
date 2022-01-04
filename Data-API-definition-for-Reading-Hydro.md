@@ -91,3 +91,14 @@ The torque is the percentage of the available generator torque used and is calcu
 
 The power output displayed on the control panel is measured by the inverters at the generator connection points. Therefore, when operating at full power, it is representative of the Total Installed Capacity (TIC) of the system, Refer to Ofgem documentation for the exact definition. Essentially this is the maximum power that the plant can operate at before any on-site loads or losses. During operation the plant has to power the control panel, inverters, cooling fans, solenoids, hydraulics, building services etc. These loads are all connected between the Generator connection and the Grid Meter, therefore they are deducted from the TIC.
 
+| Value | Description |
+|-------|-------------|
+| Power Generation (kW) | Electrical power being generated in thousands of watts (kilowatts). |
+| Screw Speed (RPM) | The number of revolutions the screw turbine makes per minute. |
+| Drive Speed (RPM) | The number of revolutions the drive makes per minute.  A gearbox converts the screw speed to the much higher drive speed that is needed to run the generator at optimal efficiency. |
+| Total Operating (Hours) | The total number of hours that this turbine has been operating since it was commissioned. |
+| Upstream (metres AOD) | The level of the river upstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
+| Downstream (metres AOD) | The level of the river downstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
+| Head (metres) | This is the difference between the upstream and downstream water levels, which is the distance the water falls going over the weir. The head needs to be above an agreed level for the water falling through the turbines to have sufficient force to turn them and thus drive the electrical generators. |
+| Temperature | The temperature inside the turbine house, in degrees Celsius (centigrade). |
+| Relative Humidity | The maximum amount of water vapour that air can hold increases with the temperature of the air. Relative humidity is the amount of water vapour in the turbine house air expressed as a percentage of this maximum. |
