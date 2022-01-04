@@ -84,3 +84,10 @@ The data will be returned in JSON format as follows.  Please note that the “ti
 ```javascript
 { “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 2.34}  
 ```
+
+##Interpretation of the data values
+
+The torque is the percentage of the available generator torque used and is calculated by the inverter. If you wanted to display this as Nm you can convert it as a percentage of 193.2Nm.
+
+The power output displayed on the control panel is measured by the inverters at the generator connection points. Therefore, when operating at full power, it is representative of the Total Installed Capacity (TIC) of the system, Refer to Ofgem documentation for the exact definition. Essentially this is the maximum power that the plant can operate at before any on-site loads or losses. During operation the plant has to power the control panel, inverters, cooling fans, solenoids, hydraulics, building services etc. These loads are all connected between the Generator connection and the Grid Meter, therefore they are deducted from the TIC.
+
