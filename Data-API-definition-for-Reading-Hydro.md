@@ -85,7 +85,7 @@ The data will be returned in JSON format as follows.  Please note that the “ti
 { “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 2.34}  
 ```
 
-##Interpretation of the data values
+## Interpretation of the data values
 
 The torque is the percentage of the available generator torque used and is calculated by the inverter. If you wanted to display this as Nm you can convert it as a percentage of 193.2Nm.
 
