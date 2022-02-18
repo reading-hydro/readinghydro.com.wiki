@@ -4,7 +4,7 @@ Data sources currently are:
 * "plc" for the PLC data via hydro-pi; 
 * "ttn" for the TTN environment data - namely Elsys ERS, Netvox door sensor, and Zenner smoke detector
 * "setlevel" for the agreed "Set Level"  - which is something the lock-keeper can tell us to adjust.
-* "meter" for the electric meter readings - import and export values.
+* "meter" for the electricity meter readings - import and export values.
 
 The design of this API allows for the possible future addition of other data sources.  
 
@@ -70,6 +70,24 @@ The data will be returned in JSON format as follows.  Please note that the “re
 ```javascript
 { “received_at”:”2021-08-09T10:41:49.426372Z", device_id:”rdg-hydro-ers001”, “light”: 10, “motion”: 11, “temperature”: 12.3, “humidity”: 13, “vdd”: 14,
  “doorStatus”: “closed”, "smokeStatus": "Surrounding area monitoring"}  
+```
+  
+
+## Data from the electricity meter
+
+| Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
+|-------------------------------------------------------------|----------|---------|---------|---------|
+| /api/meter/current | GET | Returns the most recent JSON formatted record from the electricity meter |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/meter/today | GET | Returns all of today’s records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/meter/since/{startDate} | GET | Returns all records from the electricity meter since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:9445/api/meter/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/meter/between/{startDate}/{endDate} | GET | Returns all records from the electricity meter between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/meter/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/meter/all | GET | Returns all stored records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+
+
+The data will be returned in JSON format as follows.  Please note that the “received_at” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
+
+```javascript
+{"date":"2022-02-17T12:58:06Z","import":504.72,"export":120780.766}  
 ```
 
 ## Data from the Set Level - authorisation from the lock-keeper
