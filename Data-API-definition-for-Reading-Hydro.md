@@ -106,7 +106,7 @@ The data will be returned in JSON format as follows.  Please note that the “ti
 
 ## Conversion of the JSON into .csv
 
-The JSON array can easily be turned into a Comer Separated Variable (.csv) file using the jq utility
+The JSON array can easily be turned into a Comma Separated Variable (.csv) file using the jq utility
 
 ```bash
 curl https://readinghydro.org:9445/api/meter/all | jq -r '.[] | [.date, .import, .export] | @csv'
