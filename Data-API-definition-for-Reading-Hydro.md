@@ -4,6 +4,7 @@ Data sources currently are:
 * "plc" for the PLC data via hydro-pi; 
 * "ttn" for the TTN environment data - namely Elsys ERS, Netvox door sensor, and Zenner smoke detector
 * "setlevel" for the agreed "Set Level"  - which is something the lock-keeper can tell us to adjust.
+* "meter" for the electric meter readings - import and export values.
 
 The design of this API allows for the possible future addition of other data sources.  
 
