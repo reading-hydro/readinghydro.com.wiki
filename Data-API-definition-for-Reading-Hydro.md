@@ -84,7 +84,7 @@ The data will be returned in JSON format as follows.  Please note that the “re
 | /api/meter/all | GET | Returns all stored records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
 
-The data will be returned in JSON format as follows.  Please note that the “received_at” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
+The data will be returned in JSON format as follows.  Please note that the “date” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed. This is the time provided by the clock on the meter itself, which may drift as it is free running and not synchronised.
 
 ```javascript
 {"date":"2022-02-17T12:58:06Z","import":504.72,"export":120780.766}  
