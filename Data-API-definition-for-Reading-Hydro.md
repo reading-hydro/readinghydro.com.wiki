@@ -104,6 +104,14 @@ The data will be returned in JSON format as follows.  Please note that the “ti
 { “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 2.34}  
 ```
 
+## Conversion of the JSON into .csv
+
+The JSON array can easily be turned into a Comer Separated Variable (.csv) file using the jq utility
+
+```bash
+curl https://readinghydro.org:9445/api/meter/all | jq -r '.[] | [.date, .import, .export] | @csv'
+```
+
 ## Interpretation of the data values
 
 The torque is the percentage of the available generator torque used and is calculated by the inverter. If you wanted to display this as Nm you can convert it as a percentage of 193.2Nm.
