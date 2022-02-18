@@ -129,7 +129,7 @@ The power output displayed on the control panel is measured by the inverters at 
 | Total Flow | The total amount of water through the turbine since commissioning (Cubic Meters) 1m^3 = 1,000l |
 | Total Operating (Hours) | The total number of hours that this turbine has been operating since it was commissioned. |
 | Upstream (metres AOD) | The level of the river upstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
-| Downstream (metres AOD) | The level of the river downstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. |
+| Downstream (metres AOD) | The level of the river downstream of the hydro plant. AOD means ‘above ordnance datum’. The ordnance datum is a fixed reference level from which vertical heights on maps are measured. A more accurate version of Sea Level. |
 | Head (metres) | This is the difference between the upstream and downstream water levels, which is the distance the water falls going over the weir. The head needs to be above an agreed level for the water falling through the turbines to have sufficient force to turn them and thus drive the electrical generators. |
 | Temperature | The temperature inside the turbine house, in degrees Celsius (centigrade). |
 | Relative Humidity | The maximum amount of water vapour that air can hold increases with the temperature of the air. Relative humidity is the amount of water vapour in the turbine house air expressed as a percentage of this maximum. |
