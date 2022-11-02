@@ -73,6 +73,24 @@ The data will be returned in JSON format as follows.  Please note that the “re
 ```
   
 
+## Data from the sluice gate sensor
+
+| Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
+|-------------------------------------------------------------|----------|---------|---------|---------|
+| /api/sluice/current | GET | Returns the most recent JSON formatted record from the sluice gate sensor |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/sluice/today | GET | Returns all of today’s records from the sluice gate sensor as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/sluice/since/{startDate} | GET | Returns all records from the sluice gate sensor since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:9445/api/sluice/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/sluice/between/{startDate}/{endDate} | GET | Returns all records from the sluice gate sensor between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/sluice/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/sluice/all | GET | Returns all stored records from the sluice gate sensor as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+
+
+The data will be returned in JSON format as follows.  Please note that the “date” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed. This is the time provided by the clock on the meter itself, which may drift as it is free running and not synchronised.  Also note that gate_raised_mm can show a small negative number when the sluice gate is closed.
+
+```javascript
+{"date":"2022-02-17T12:58:06Z","sensor":"sluice_2","gate_raised_mm":18, "accuracy_mm":6}  
+```
+  
+
 ## Data from the electricity meter
 
 | Endpoint  - URL starts as: https://readinghydro.org:9445 | POST/GET | Purpose | Expects | Returns |
