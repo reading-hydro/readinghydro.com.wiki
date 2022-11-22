@@ -120,7 +120,7 @@ The data will be returned in JSON format as follows.  Please note that the “da
 The data will be returned in JSON format as follows.  Please note that the “timestamp” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed.
 
 ```javascript
-{ “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 2.34}  
+{ “timestamp”:”2021-08-09T10:41:49.426372Z", userid:”mark”, “level”: 36.737}  
 ```
 
 ## Conversion of the JSON into .csv
