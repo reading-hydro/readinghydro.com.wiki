@@ -108,7 +108,8 @@ The data will be returned in JSON format as follows.  Please note that the “da
 The data will be returned in JSON format as follows.  Please note that the “date” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed. The original meter is 70150046 this reads the total energy imported and exported since commissioning. The second meter, OB737 shows the electricity generated before parasitic loads.
 
 ```javascript
-[{"date":"2025-02-18T15:00:13Z","meter":"OB737","import":4.6,"export":424700.1},{"date":"2025-02-18T15:00:05Z","meter":"70150046","import":2538.458,"export":856210.8}]
+[{"date":"2025-02-18T15:00:13Z","meter":"OB737","import":4.6,"export":424700.1},
+{"date":"2025-02-18T15:00:05Z","meter":"70150046","import":2538.458,"export":856210.8}]
 ```
 
 ## Data from the Set Level - authorisation from the lock-keeper
