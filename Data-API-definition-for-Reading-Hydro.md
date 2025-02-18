@@ -98,17 +98,17 @@ The data will be returned in JSON format as follows.  Please note that the “da
 
 | Endpoint  - URL starts as: https://readinghydro.org | POST/GET | Purpose | Expects | Returns |
 |-------------------------------------------------------------|----------|---------|---------|---------|
-| /api/meter/current | GET | Returns the most recent JSON formatted record from the electricity meter |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
-| /api/meter/today | GET | Returns all of today’s records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
-| /api/meter/since/{startDate} | GET | Returns all records from the electricity meter since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org/api/meter/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
-| /api/meter/between/{startDate}/{endDate} | GET | Returns all records from the electricity meter between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org/api/meter/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
-| /api/meter/all | GET | Returns all stored records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/meter/current | GET | Returns the most recent JSON formatted record from the electricity meters. We have 2 meters so 2 records are returned. |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/meter/today | GET | Returns all of today’s records from the electricity meters as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
+| /api/meter/since/{startDate} | GET | Returns all records from the electricity meters since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org/api/meter/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/meter/between/{startDate}/{endDate} | GET | Returns all records from the electricity meters between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org/api/meter/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/meter/all | GET | Returns all stored records from the electricity meters as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
 
-The data will be returned in JSON format as follows.  Please note that the “date” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed. This is the time provided by the clock on the meter itself, which may drift as it is free running and not synchronised.
+The data will be returned in JSON format as follows.  Please note that the “date” date/time is set to ISO format and shows UTC rather than UK local time - so to the eye it looks to be an hour early during BST.  Also with JSON the order of key:value pairs is not always guaranteed. The original meter is 70150046 this reads the total energy imported and exported since commissioning. The second meter, OB737 shows the electricity generated before parasitic loads.
 
 ```javascript
-{"date":"2022-02-17T12:58:06Z","import":504.72,"export":120780.766}  
+[{"date":"2025-02-18T15:00:13Z","meter":"OB737","import":4.6,"export":424700.1},{"date":"2025-02-18T15:00:05Z","meter":"70150046","import":2538.458,"export":856210.8}]
 ```
 
 ## Data from the Set Level - authorisation from the lock-keeper
