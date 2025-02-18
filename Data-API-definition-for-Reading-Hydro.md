@@ -7,6 +7,8 @@ Data sources currently are:
 * "sluice" for the sluice gate sensor - which shows how many mm the sluice gate is opened.
 * "meter" for the electricity meter readings - import and export values.
 
+The api is also presented on port 9445, so can be accessed by https://readinghydro.org:9445/api/... 
+
 The design of this API allows for the possible future addition of other data sources.  
 
 The API also tells us whether the Turbine Hall alarms are currently active, and this can be set by the Ops team. URL for this is /api/th_alarms   
@@ -62,7 +64,7 @@ Where multiple data points are requested these are returned as a JSON array
 | /api/ttn/current | GET | Returns the most recent JSON formatted record from the TTN sensors |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 | /api/ttn/today | GET | Returns all of today’s records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 | /api/ttn/since/{startDate} | GET | Returns all records from the TTN sensors since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org/api/plc/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
-| /api/ttn/between/{startDate}/{endDate} | GET | Returns all records from the TTN sensors between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org:9445/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/ttn/between/{startDate}/{endDate} | GET | Returns all records from the TTN sensors between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org/api/plc/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/ttn/all | GET | Returns all stored records from the TTN sensors as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
 
@@ -80,7 +82,7 @@ The data will be returned in JSON format as follows.  Please note that the “re
 |-------------------------------------------------------------|----------|---------|---------|---------|
 | /api/sluice/current | GET | Returns the most recent JSON formatted record from the sluice gate sensor |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 | /api/sluice/today | GET | Returns all of today’s records from the sluice gate sensor as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
-| /api/sluice/since/{startDate} | GET | Returns all records from the sluice gate sensor since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:9445/api/sluice/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/sluice/since/{startDate} | GET | Returns all records from the sluice gate sensor since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org/api/sluice/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/sluice/between/{startDate}/{endDate} | GET | Returns all records from the sluice gate sensor between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org/api/sluice/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/sluice/all | GET | Returns all stored records from the sluice gate sensor as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
@@ -98,7 +100,7 @@ The data will be returned in JSON format as follows.  Please note that the “da
 |-------------------------------------------------------------|----------|---------|---------|---------|
 | /api/meter/current | GET | Returns the most recent JSON formatted record from the electricity meter |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 | /api/meter/today | GET | Returns all of today’s records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
-| /api/meter/since/{startDate} | GET | Returns all records from the electricity meter since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org:9445/api/meter/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
+| /api/meter/since/{startDate} | GET | Returns all records from the electricity meter since the given date as a JSON array | startDate is formatted as yyyymmdd, e.g: https://readinghydro.org/api/meter/since/20210701 to see records since 1st July 2021 Success: StatusOK (200) Failure: StatusBadRequest (400) if the date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/meter/between/{startDate}/{endDate} | GET | Returns all records from the electricity meter between the given dates as a JSON array startDate and endDate are formatted as yyyymmdd, e.g https://readinghydro.org/api/meter/between/20210701/20210708  to see records between 1st and 8th July 2021 | Success: StatusOK (200) Failure: StatusBadRequest (400) if either date is invalid. StatusInternalServerError (500) if it hits a problem |
 | /api/meter/all | GET | Returns all stored records from the electricity meter as a JSON array |  | Success: StatusOK (200) Failure: StatusInternalServerError (500) if it hits a problem |
 
