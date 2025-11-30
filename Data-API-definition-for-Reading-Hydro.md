@@ -34,7 +34,7 @@ The data will be returned in JSON format as follows.  Please note that the “re
 "room_temp":22.2,"control_panel_temp":27.8}
 ````
 
-Where multiple data points are requested these are returned as a JSON array. The normal interval between readings is 10 minutes. But if you request large time period you will get either average hour readings, or daily average readings. This is to manage the volume of data returned. If the requested data period is greater than 336 hour period hourly averages are returned, if greater than 2232 hours then daily average is returned. 
+Where multiple data points are requested these are returned as a JSON array. The normal interval between readings is 10 minutes. But if you request large time period you will get either average hour readings, or daily average readings. This is to manage the volume of data returned. If the requested data period is greater than 336 hours, period hourly averages are returned, if greater than 2232 hours then daily average is returned. 
 
 ```javascript
 [{"received_at":"2021-08-29T13:30:41.038966Z","downstream":35.328,"forebay_1":35.517,"forebay_2":35.498,"upstream":36.787,
