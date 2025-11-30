@@ -131,7 +131,7 @@ The data will be returned in JSON format as follows.  Please note that the “ti
 The JSON array can easily be turned into a Comma Separated Variable (.csv) file using the jq utility
 
 ```bash
-curl https://readinghydro.org/api/meter/all | jq -r '.[] | [.date, .import, .export] | @csv'
+curl https://readinghydro.org/api/meter/all | jq -r '.[] | [.date, .meter, .import, .export] | @csv'
 ```
 
 ## Interpretation of the data values
