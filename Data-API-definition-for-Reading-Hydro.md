@@ -7,8 +7,6 @@ Data sources currently are:
 * "sluice" for the sluice gate sensor - which shows how many mm the sluice gate is opened.
 * "meter" for the electricity meter readings - import and export values.
 
-The api is also presented on port 9445, so can be accessed by https://readinghydro.org:9445/api/... 
-
 The design of this API allows for the possible future addition of other data sources.  
 
 The API also tells us whether the Turbine Hall alarms are currently active, and this can be set by the Ops team. URL for this is /api/th_alarms   
